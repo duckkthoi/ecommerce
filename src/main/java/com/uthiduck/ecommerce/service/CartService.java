@@ -5,7 +5,7 @@ import com.uthiduck.ecommerce.modal.CartItem;
 import com.uthiduck.ecommerce.modal.Product;
 import com.uthiduck.ecommerce.modal.User;
 
-public interface CartServoce {
+public interface CartService {
     public CartItem addCartItem(
             User user,
             Product product,

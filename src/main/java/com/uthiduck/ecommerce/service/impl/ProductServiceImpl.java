@@ -59,6 +59,7 @@ public class ProductServiceImpl implements ProductService {
         int discountPercentage = calculateDiscountPercentage(req.getMrpPrice(), req.getSellingPrice());
 
         Product product = new Product();
+        product.setTitle(req.getTitle());
         product.setSeller(seller);
         product.setCategory(category3);
         product.setDescription(req.getDescription());
@@ -115,7 +116,7 @@ public class ProductServiceImpl implements ProductService {
                 Join<Product, Category> categoryJoin = root.join("category");
                 predicates.add(criteriaBuilder.equal(categoryJoin.get("categoryId"), category));
             }
-            if(colors != null && colors.isEmpty()){
+            if(colors != null && !colors.isEmpty()){
                 predicates.add(criteriaBuilder.equal(root.get("color"), colors));
             }
 
