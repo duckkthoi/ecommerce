@@ -22,7 +22,7 @@ public class CartItemServiceImpl implements CartItemService {
         if(cartItemUser.getId().equals(userId)){
             item.setQuantity(cartItem.getQuantity());
             item.setMrpPrice(item.getQuantity() * item.getProduct().getMrpPrice());
-            item.setSellingPrice(item.getQuantity() * item.getProduct().getMrpPrice());
+            item.setSellingPrice(item.getQuantity() * item.getProduct().getSellingPrice());
             return cartItemRepository.save(item);
         }
         throw new Exception("you can't update this cartItem");
@@ -41,7 +41,7 @@ public class CartItemServiceImpl implements CartItemService {
     }
 
     @Override
-    public CartItem findCartItemById(Long id) {
+    public CartItem findCartItemById(Long id) throws Exception {
         return cartItemRepository.findById(id).orElseThrow(() ->
                 new Exception("cart item not found with id " + id));
     }

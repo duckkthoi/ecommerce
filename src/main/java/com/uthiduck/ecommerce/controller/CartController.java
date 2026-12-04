@@ -65,6 +65,7 @@ public class CartController {
         return new ResponseEntity<>(res, HttpStatus.ACCEPTED);
     }
 
+    @PutMapping("/item/{cartItemId}")
     public ResponseEntity<CartItem> updateCartItemHandler(
             @PathVariable Long cartItemId,
             @RequestBody CartItem cartItem,
